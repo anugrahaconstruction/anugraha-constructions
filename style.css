@@ -288,3 +288,159 @@ overflow: hidden;
 nav {
 z-index: 102;
 }
+/* =========================================
+ANUGRAHA — PREMIUM TOUCH INTERACTIONS
+========================================= */
+
+:root {
+--touch-ease: cubic-bezier(.22,.8,.2,1);
+}
+
+/* Remove default mobile tap flash */
+a, button, .card, .gi {
+-webkit-tap-highlight-color: transparent;
+touch-action: manipulation;
+}
+
+/* Premium button response */
+.btn,
+.arr,
+#burger,
+#wa {
+transition:
+transform .35s var(--touch-ease),
+background .35s ease,
+color .35s ease,
+box-shadow .35s ease;
+}
+
+.btn:active {
+transform: scale(.96);
+background: var(--gold);
+color: var(--bg);
+box-shadow: 0 0 25px rgba(198,161,91,.18);
+}
+
+.arr:active {
+transform: scale(.90);
+background: var(--gold);
+color: var(--bg);
+}
+
+/* Project image depth */
+.gi,
+.card {
+transform: translateZ(0);
+transition:
+transform .5s var(--touch-ease),
+box-shadow .5s var(--touch-ease);
+}
+
+.gi img,
+.card img {
+transition:
+transform 1s var(--touch-ease),
+filter .6s ease;
+}
+
+/* Touch feedback */
+.gi:active,
+.card:active {
+transform: scale(.985);
+box-shadow: 0 12px 35px rgba(0,0,0,.35);
+}
+
+.gi:active img,
+.card:active img {
+transform: scale(1.035);
+filter: brightness(.88);
+}
+
+/* Architecture showcase depth */
+.w .pic img {
+transition:
+transform 1.2s var(--touch-ease),
+filter .8s ease;
+}
+
+.w:active .pic img {
+filter: brightness(.92);
+}
+
+/* Navigation touch response */
+.links a {
+transition:
+color .35s ease,
+transform .35s var(--touch-ease);
+}
+
+.links a:active {
+color: var(--gold);
+transform: scale(.96);
+}
+
+/* WhatsApp premium feedback */
+#wa:active {
+transform: scale(.90);
+box-shadow: 0 0 30px rgba(37,211,102,.25);
+}
+
+/* Image viewer */
+#lb img {
+transition: transform .8s var(--touch-ease);
+}
+
+/* Mobile interaction refinement */
+@media (hover:none) and (pointer:coarse) {
+
+.gi,
+.card,
+.btn,
+.arr {
+cursor: pointer;
+}
+
+.gi:active .cap,
+.card:active .t {
+background: linear-gradient(
+0deg,
+rgba(15,13,12,.98),
+rgba(15,13,12,.15)
+);
+}
+
+/* Keep touch feedback quick and natural */
+.btn:active,
+.arr:active,
+#wa:active {
+transition-duration: .15s;
+}
+}
+
+/* Desktop hover enhancement */
+@media (hover:hover) and (pointer:fine) {
+
+.btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 30px rgba(198,161,91,.12);
+}
+
+.gi:hover,
+.card:hover {
+box-shadow: 0 18px 40px rgba(0,0,0,.22);
+}
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion:reduce) {
+
+.btn,
+.arr,
+#wa,
+.gi,
+.card,
+.gi img,
+.card img {
+transition: none !important;
+}
+}
